@@ -1,7 +1,7 @@
 ---
 change_id: usun-flage-webhooka
 title: Usunięcie flagi części z webhooka
-status: planned
+status: plan_reviewed
 created: 2026-12-11
 updated: 2026-12-11
 archived_at: null
@@ -75,6 +75,12 @@ archived_at: null
   - Odrzucone prostsze warianty: (a) zostawić flagę na stałe — roadmapa i `CLAUDE.md` mówią, że flaga jest tymczasowa; (b) usunąć tylko pole `flaga części` z `CLAUDE.md`, a kod zostawić — kod flagi dalej ukrywałby `/webhook` przed zegarkiem.
 - Najbliżej konfliktu: wykluczenie „bez trwałego zapisu”, bo `/webhook` przyjmuje dane treningu od każdego; przechodzi, bo nic z nich nie jest czytane ani zapisywane.
 - Niezależny przegląd: 1 konflikt; poprawione: usunięto trzecie sprawdzenie na żywo `webhook-otwarty`, powtórzenie `/zdrowie` w C2 i grep po nazwach w C3 jako elementy ponad minimum; do decyzji: ocena ryzyka różni się od pola Risk roadmapy (wpis w `## Wymaga Twojej decyzji`).
+
+## Decyzje triage
+
+### context/changes/usun-flage-webhooka/reviews/plan-review.md
+
+- F1 — Polecenie C5 w fazie 2 wskazuje ścieżkę, której w tym środowisku nie ma (OBSERVATION, Phase 2 — Success Criteria 2.3): AUTO-SKIP (styl): Plan już opisuje użycie ścieżki skilla `impl-review` w `Decyzje planu`, więc brakująca notka przy 2.3 to kwestia opisu, a nie błąd, który łamie kryterium akceptacji.
 
 ## Wymaga Twojej decyzji
 
