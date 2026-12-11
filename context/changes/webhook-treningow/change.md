@@ -1,7 +1,7 @@
 ---
 change_id: webhook-treningow
 title: Webhook treningów pod flagą części
-status: planned
+status: plan_reviewed
 created: 2026-12-11
 updated: 2026-12-11
 archived_at: null
@@ -88,6 +88,15 @@ archived_at: null
   - Odrzucone prostsze warianty: (a) punkt otwarty od razu, bez flagi — zasada projektu w `CLAUDE.md` wymaga flagi dla części zależnej od domeny produkcji; (b) sam `GET` z opisem, bez `POST` — nie spełnia US-03.
 - Najbliżej konfliktu: wykluczenie „bez trwałego zapisu”, bo webhook przyjmuje dane treningu; przechodzi, bo ciało zostaje odrzucone bez odczytu i nic nie zmienia listy.
 - Niezależny przegląd: brak konfliktów; poprawione: usunięto walidację JSON (400/405), atrybuty ciasteczka, osobny test listy `/` i wymóg typu treści opisu jako elementy ponad minimum.
+
+## Decyzje triage
+
+### context/changes/webhook-treningow/reviews/plan-review.md
+
+- F1 — Porównanie stałoczasowe: nieokreślone API, które nie działa w Workerze bez `nodejs_compat` albo w testach Node (WARNING, Phase 1 pkt 1): AUTO-FIX (normalne używanie): plan nie mówi, skąd `timingSafeEqual`, a każdy wybór psuje wgranie albo testy; wystarczy `===` tylko dla niepustego `env.OBEJSCIE`. · commit df532e3
+- F2 — Starter na żywo nie może przekazywać nagłówka obejścia ani ciasteczka od autopilota (WARNING, Phase 2 pkt 1): AUTO-FIX (normalne używanie): skopiowanie wzoru z `na_zywo.js:16-17` dałoby `webhook-bez-flagi` 200 zamiast 404. · commit df532e3
+- F3 — Kryterium 1.1 filtruje przypadki po prefiksie, nie wymieniając ich (WARNING, Phase 1 kryterium 1.1): AUTO-FIX (normalne używanie): filtr bez dopasowań kończy się kodem 0; poprawka wymienia nazwy przypadków w Contract pkt 4. · commit df532e3
+- F4 — Polecenie C8 używa ścieżki `~/.claude/skills/...`, której w tym środowisku nie ma (OBSERVATION, Phase 2 kryterium 2.2): AUTO-SKIP (przypadek szczególny): polecenie pochodzi z `change.md`, którego plan nie zmienia.
 
 ## Pytania do człowieka
 
