@@ -1,7 +1,7 @@
 ---
 change_id: usun-flage-webhooka
 title: Usunięcie flagi części z webhooka
-status: implementing
+status: implemented
 created: 2026-12-11
 updated: 2026-12-11
 archived_at: null

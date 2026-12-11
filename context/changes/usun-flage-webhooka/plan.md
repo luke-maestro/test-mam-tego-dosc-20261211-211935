@@ -154,6 +154,6 @@ Sprawdzenie na żywo `webhook-opis` i `webhook-przyjecie` idą bez ciasteczka, t
 
 #### Automated
 
-- [x] 2.1 Opis projektu i starter bez śladu flagi, linie sprawdzeń na żywo na miejscu
-- [x] 2.2 Starter nie wywołuje linku flagi
-- [x] 2.3 Cały zestaw testów przechodzi i zmiana dotyka tylko plików z planu
+- [x] 2.1 Opis projektu i starter bez śladu flagi, linie sprawdzeń na żywo na miejscu — 07be817
+- [x] 2.2 Starter nie wywołuje linku flagi — 07be817
+- [x] 2.3 Cały zestaw testów przechodzi i zmiana dotyka tylko plików z planu — 07be817
