@@ -1,7 +1,7 @@
 ---
 change_id: usun-flage-webhooka
 title: Usunięcie flagi części z webhooka
-status: implemented
+status: impl_reviewed
 created: 2026-12-11
 updated: 2026-12-11
 archived_at: null
@@ -81,6 +81,11 @@ archived_at: null
 ### context/changes/usun-flage-webhooka/reviews/plan-review.md
 
 - F1 — Polecenie C5 w fazie 2 wskazuje ścieżkę, której w tym środowisku nie ma (OBSERVATION, Phase 2 — Success Criteria 2.3): AUTO-SKIP (styl): Plan już opisuje użycie ścieżki skilla `impl-review` w `Decyzje planu`, więc brakująca notka przy 2.3 to kwestia opisu, a nie błąd, który łamie kryterium akceptacji.
+
+### context/changes/usun-flage-webhooka/reviews/impl-review.md
+
+- F1 — Opisy w dokumentach podstawowych nadal mówią o fladze (OBSERVATION, context/foundation/infrastructure.md:6, context/foundation/test-plan.md:15): AUTO-SKIP (styl): Opisy flagi w `context/foundation/infrastructure.md:6` i `test-plan.md:15` to nieaktualny opis w dokumentach podstawowych, a nie błąd kodu, więc nie psują żadnego kryterium akceptacji. Plan i C5 świadomie zostawiają `context/foundation/*` poza zakresem, a poprawka wyszłaby poza pliki z planu.
+- F2 — Nieużywany parametr `env` w `fetch` (OBSERVATION, src/index.js:20): AUTO-SKIP (styl): Nieużywany parametr `env = {}` w `fetch` to kwestia kosmetyczna, bo podpis zgadza się z interfejsem Workera i nic się nie psuje. Parametr istniał przed zmianą, a jego usunięcie nie zmienia zachowania ani kryteriów C1–C5.
 
 ## Wymaga Twojej decyzji
 
