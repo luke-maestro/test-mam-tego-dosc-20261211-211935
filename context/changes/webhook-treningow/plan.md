@@ -160,6 +160,11 @@ Polecenia sprawdzeń na żywo dla trzech kroków scenariusza i linie w `CLAUDE.m
 
 > Append-only. One entry per departure from the plan, written in the same commit as the phase. See `references/progress-format.md`.
 
+- **PC1 (Phase 2)**: Polecenie kryterium 2.2 używa validate_change.py ze ścieżki skilla kroku zamiast ~/.claude/skills/impl-review/...
+  - **Why**: Ścieżka ~/.claude/skills/impl-review/scripts/validate_change.py nie istnieje w tym środowisku; skrypt jest w katalogu skilli kroku
+  - **Criteria**: C8
+  - **Files**: `narzedzia/na_zywo_webhook.js`, `CLAUDE.md`
+
 ## Progress
 
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles. See `references/progress-format.md`.
@@ -168,11 +173,11 @@ Polecenia sprawdzeń na żywo dla trzech kroków scenariusza i linie w `CLAUDE.m
 
 #### Automated
 
-- [x] 1.1 Przypadki fazy przechodzą (w wyniku muszą się uruchomić testy `webhook:` dla C1–C6): `node --test --test-name-pattern='webhook:' test/webhook.test.js`
+- [x] 1.1 Przypadki fazy przechodzą (w wyniku muszą się uruchomić testy `webhook:` dla C1–C6): `node --test --test-name-pattern='webhook:' test/webhook.test.js` — 1d914ae
 
 ### Phase 2: Sprawdzenie na żywo i pełny zestaw
 
 #### Automated
 
-- [ ] 2.1 Starter przechodzi trzy tryby na lokalnej instancji, plik wyniku ma `"wynik":"przeszło"`
+- [x] 2.1 Starter przechodzi trzy tryby na lokalnej instancji, plik wyniku ma `"wynik":"przeszło"`
 - [ ] 2.2 Pełny zestaw i zakres plików zmiany: `node --test && python3 ~/.claude/skills/impl-review/scripts/validate_change.py webhook-treningow --rules 6`
