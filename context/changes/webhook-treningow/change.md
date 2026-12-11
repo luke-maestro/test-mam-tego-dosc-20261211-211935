@@ -1,7 +1,7 @@
 ---
 change_id: webhook-treningow
 title: Webhook treningów pod flagą części
-status: preparing
+status: planned
 created: 2026-12-11
 updated: 2026-12-11
 archived_at: null
@@ -92,3 +92,6 @@ archived_at: null
 ## Pytania do człowieka
 
 - rodzaj: inne · krok: dostępy · pytanie: Opis: Do `## Wdrożenie` w `CLAUDE.md` dopiszę jedną linię `- flaga części: /flaga-webhook-treningow`; pod tym adresem będzie jednorazowy link, który ustawia ciasteczko, a z ciasteczkiem albo z nagłówkiem `X-Obejscie` robot sprawdzi `GET /webhook` i `POST /webhook` na produkcji, a zwykły gość bez ciasteczka nie zobaczy webhooka; po sprawdzeniu dopiszę do roadmapy małą zmianę, która flagę usuwa; żadnych nowych kont, kluczy ani płatnych usług nie ma. Rekomendacja: Dopisać tę jedną linię i nic więcej w `## Wdrożenie`. Pytanie: Czy zgadzasz się na dopisanie linii `- flaga części: /flaga-webhook-treningow` do `## Wdrożenie`? Odpowiedź człowieka: „wybór: tak · Tak, zgadzam się na dopisanie linii flaga części do Wdrożenia” · rekomendacja: Dopisać tę jedną linię i nic więcej w `## Wdrożenie`. · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 14 pytaj mnie (dostępy i sekrety kawałka)
+- rodzaj: inne · krok: plan · pytanie: Jaką nazwę i wartość ma ciasteczko flagi (open question research.md)? (technika) · rekomendacja: Nazwa `flaga-webhook-treningow`, stała wartość `wlaczona` w kodzie; flaga to nie uwierzytelnianie, więc wartość nie jest sekretem. · wybór: rekomendacja · rozstrzygnął: agent · granica: brak
+- rodzaj: inne · krok: plan · pytanie: Skąd polecenia `webhook-opis` i `webhook-przyjecie` biorą ciasteczko (open question research.md)? (technika) · rekomendacja: Same wołają `GET /flaga-webhook-treningow` i czytają `Set-Cookie`, bez `NA_ZYWO_CIASTECZKO`; sprawdzają przy tym trasę linku. · wybór: rekomendacja · rozstrzygnął: agent · granica: brak
+- rodzaj: inne · krok: plan · pytanie: Czy `/flaga-webhook-treningow` odpowiada 200 czy przekierowuje na `/webhook` (open question research.md)? (widoczne) · rekomendacja: Zawsze 200 z krótkim tekstem „flaga włączona” i `Set-Cookie`, bez przekierowania; Ania po kliknięciu linku widzi potwierdzenie i sama otwiera `/webhook`. · wybór: rekomendacja · rozstrzygnął: agent · granica: brak
