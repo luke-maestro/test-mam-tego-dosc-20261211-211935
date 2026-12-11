@@ -1,10 +1,10 @@
 ---
 change_id: webhook-treningow
 title: Webhook treningów pod flagą części
-status: impl_reviewed
+status: archived
 created: 2026-12-11
 updated: 2026-12-11
-archived_at: null
+archived_at: 2026-12-11T21:34:12Z
 ---
 
 ## Notes
