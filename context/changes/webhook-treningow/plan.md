@@ -179,5 +179,5 @@ Polecenia sprawdzeń na żywo dla trzech kroków scenariusza i linie w `CLAUDE.m
 
 #### Automated
 
-- [x] 2.1 Starter przechodzi trzy tryby na lokalnej instancji, plik wyniku ma `"wynik":"przeszło"`
-- [ ] 2.2 Pełny zestaw i zakres plików zmiany: `node --test && python3 ~/.claude/skills/impl-review/scripts/validate_change.py webhook-treningow --rules 6`
+- [x] 2.1 Starter przechodzi trzy tryby na lokalnej instancji, plik wyniku ma `"wynik":"przeszło"` — b86444e
+- [x] 2.2 Pełny zestaw i zakres plików zmiany: `node --test && python3 ~/.claude/skills/impl-review/scripts/validate_change.py webhook-treningow --rules 6` — b86444e
