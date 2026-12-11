@@ -1,7 +1,7 @@
 ---
 change_id: usun-flage-webhooka
 title: Usunięcie flagi części z webhooka
-status: preparing
+status: planned
 created: 2026-12-11
 updated: 2026-12-11
 archived_at: null
@@ -83,3 +83,8 @@ archived_at: null
   - Rekomendacja: ryzyko Wysokie — zmiana zdejmuje ukrycie punktu, czyli zmienia, kto co widzi, a to warunek wysokiego ryzyka z zasad Factory.
   - Pytanie: czy zostawić ocenę Wysokie?
   - Odpowiedź do zatwierdzenia: „tak” przyjmuje rekomendację
+
+## Pytania do człowieka
+
+- rodzaj: zakres · krok: plan · pytanie: czy plan zmienia też komentarz `src/odpowiedz.js:6` i wpis ryzyka w `context/foundation/test-plan.md:15`? (technika) · rekomendacja: poprawić komentarz (to ślad flagi w kodzie), `test-plan.md` zostawić (żadne kryterium go nie wymaga) · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: plan · pytanie: czy zachować `{ OBEJSCIE: lokalny }` w `narzedzia/na_zywo_webhook.js`? (technika) · rekomendacja: zostawić (nieszkodliwe, zgodne z `na_zywo.js`, sekret obejścia poza zakresem) · wybór: rekomendacja · rozstrzygnął: agent
