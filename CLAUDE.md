@@ -1,6 +1,6 @@
 # Dziennik treningów — strona na Cloudflare Workers
 
-Strona z listą treningów Ani w jednym Workerze (`src/index.js`). Wysłanie na `main` niczego nie wdraża: pole „wersja bez włączenia” wgrywa wersję commitu workflow `wgranie.yml`, a pole „włączenie” wdraża sprawdzoną wersję workflow `wlaczenie.yml`. Wymagania: `context/foundation/prd.md`; technologia: `context/foundation/tech-stack.md`; hosting: `context/foundation/infrastructure.md`. Punkt webhooka z aplikacji zegarka działa tylko pod domeną produkcji, więc idzie za flagą części (pole „flaga części”) do małej zmiany, która ją usuwa.
+Strona z listą treningów Ani w jednym Workerze (`src/index.js`). Wysłanie na `main` niczego nie wdraża: pole „wersja bez włączenia” wgrywa wersję commitu workflow `wgranie.yml`, a pole „włączenie” wdraża sprawdzoną wersję workflow `wlaczenie.yml`. Wymagania: `context/foundation/prd.md`; technologia: `context/foundation/tech-stack.md`; hosting: `context/foundation/infrastructure.md`.
 
 ## Stos
 
@@ -30,7 +30,6 @@ Strona nie ma usług lokalnych. Startery sprawdzenia na żywo z `PORT` uruchamia
 ## Sprawdzenie na żywo
 
 - strona: `node narzedzia/na_zywo.js`
-- webhook-bez-flagi: `node narzedzia/na_zywo_webhook.js bez-flagi`
 - webhook-opis: `node narzedzia/na_zywo_webhook.js opis`
 - webhook-przyjecie: `node narzedzia/na_zywo_webhook.js przyjecie`
 

@@ -134,6 +134,11 @@ Sprawdzenie na żywo `webhook-opis` i `webhook-przyjecie` idą bez ciasteczka, t
 
 > Append-only. One entry per departure from the plan, written in the same commit as the phase. See `references/progress-format.md`.
 
+- **PC1 (Phase 2)**: Polecenie validate_change.py w kryterium 2.3 uruchomione ze ścieżki skilla impl-review środowiska zamiast ~/.claude/skills/impl-review/scripts/validate_change.py
+  - **Why**: Pliku nie ma pod ~/.claude/skills; plan (Decyzje planu) dopuszcza ścieżkę skilla impl-review z tego samego środowiska
+  - **Criteria**: C5
+  - **Files**: `plan.md`
+
 ## Progress
 
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles. See `references/progress-format.md`.
@@ -142,13 +147,13 @@ Sprawdzenie na żywo `webhook-opis` i `webhook-przyjecie` idą bez ciasteczka, t
 
 #### Automated
 
-- [x] 1.1 Przypadki tej fazy przechodzą i wszystkie trzy się uruchomiły
-- [x] 1.2 Plik flagi nie istnieje, a kod Workera nie ma jej śladu
+- [x] 1.1 Przypadki tej fazy przechodzą i wszystkie trzy się uruchomiły — 63f0cfe
+- [x] 1.2 Plik flagi nie istnieje, a kod Workera nie ma jej śladu — 63f0cfe
 
 ### Phase 2: Starter na żywo i opis w CLAUDE.md
 
 #### Automated
 
-- [ ] 2.1 Opis projektu i starter bez śladu flagi, linie sprawdzeń na żywo na miejscu
-- [ ] 2.2 Starter nie wywołuje linku flagi
-- [ ] 2.3 Cały zestaw testów przechodzi i zmiana dotyka tylko plików z planu
+- [x] 2.1 Opis projektu i starter bez śladu flagi, linie sprawdzeń na żywo na miejscu
+- [x] 2.2 Starter nie wywołuje linku flagi
+- [x] 2.3 Cały zestaw testów przechodzi i zmiana dotyka tylko plików z planu
