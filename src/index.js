@@ -1,5 +1,7 @@
 // Dziennik treningów: strona z listą treningów Ani i punkt zdrowia. Worker na Cloudflare Workers.
-import { html } from "./odpowiedz.js";
+import { html, nie_ma } from "./odpowiedz.js";
+import { czyFlaga, linkFlagi } from "./flaga.js";
+import { webhook } from "./webhook.js";
 
 export const TRENINGI = [
   { data: "2026-12-08", rodzaj: "bieg", minuty: 32 },
@@ -13,7 +15,7 @@ export function strona(treningi) {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env = {}) {
     const url = new URL(request.url);
     if (url.pathname === "/zdrowie") {
       return new Response("ok", { headers: { "content-type": "text/plain; charset=utf-8" } });
@@ -21,6 +23,12 @@ export default {
     if (url.pathname === "/") {
       return html(strona(TRENINGI));
     }
-    return new Response("nie ma takiej strony", { status: 404 });
+    if (url.pathname === "/flaga-webhook-treningow") {
+      return linkFlagi();
+    }
+    if (url.pathname === "/webhook" && czyFlaga(request, env)) {
+      return webhook(request);
+    }
+    return nie_ma();
   },
 };

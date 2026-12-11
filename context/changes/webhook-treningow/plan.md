@@ -168,7 +168,7 @@ Polecenia sprawdzeń na żywo dla trzech kroków scenariusza i linie w `CLAUDE.m
 
 #### Automated
 
-- [ ] 1.1 Przypadki fazy przechodzą (w wyniku muszą się uruchomić testy `webhook:` dla C1–C6): `node --test --test-name-pattern='webhook:' test/webhook.test.js`
+- [x] 1.1 Przypadki fazy przechodzą (w wyniku muszą się uruchomić testy `webhook:` dla C1–C6): `node --test --test-name-pattern='webhook:' test/webhook.test.js`
 
 ### Phase 2: Sprawdzenie na żywo i pełny zestaw
 
