@@ -1,7 +1,7 @@
 ---
 change_id: webhook-treningow
 title: Webhook treningów pod flagą części
-status: implemented
+status: impl_reviewed
 created: 2026-12-11
 updated: 2026-12-11
 archived_at: null
@@ -97,6 +97,11 @@ archived_at: null
 - F2 — Starter na żywo nie może przekazywać nagłówka obejścia ani ciasteczka od autopilota (WARNING, Phase 2 pkt 1): AUTO-FIX (normalne używanie): skopiowanie wzoru z `na_zywo.js:16-17` dałoby `webhook-bez-flagi` 200 zamiast 404. · commit df532e3
 - F3 — Kryterium 1.1 filtruje przypadki po prefiksie, nie wymieniając ich (WARNING, Phase 1 kryterium 1.1): AUTO-FIX (normalne używanie): filtr bez dopasowań kończy się kodem 0; poprawka wymienia nazwy przypadków w Contract pkt 4. · commit df532e3
 - F4 — Polecenie C8 używa ścieżki `~/.claude/skills/...`, której w tym środowisku nie ma (OBSERVATION, Phase 2 kryterium 2.2): AUTO-SKIP (przypadek szczególny): polecenie pochodzi z `change.md`, którego plan nie zmienia.
+
+### context/changes/webhook-treningow/reviews/impl-review.md
+
+- F1 — Link flagi nie jest jednorazowy (OBSERVATION, src/flaga.js:3-4): AUTO-SKIP (styl): to tylko słowo „jednorazowy” w opisie, bo żadne kryterium (C4) nie wymaga jednorazowości, a model zagrożenia wprost nie chroni przed kimś, kto zna link flagi.
+- F2 — Punkt odniesienia kryterium C7 dla linii `flaga części` (OBSERVATION, change.md C7): AUTO-SKIP (styl): nieścisłe sformułowanie punktu odniesienia w opisie kryterium; linię dopisał commit intencji `46e3e22` ze zgodą człowieka, a kod się nie zmienia.
 
 ## Pytania do człowieka
 
