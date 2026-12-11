@@ -19,7 +19,7 @@ top_blocker: none
 | ---- | ------------ | -------------------- | ------------- | -------- | ------ |
 | S-01 | lista-treningow | Ania widzi listę swoich treningów | — | US-01 | done |
 | S-02 | webhook-treningow | aplikacja zegarka wysyła trening na webhook pod adresem produkcji, a ten go przyjmuje i potwierdza (bez trwałego zapisu i bez zmiany listy, bo aplikacja nie ma miejsca na dane) | — | US-03 | done |
-| S-03 | usun-flage-webhooka | `/webhook` działa pod adresem produkcji dla każdego, bez ciasteczka flagi i bez linku `/flaga-webhook-treningow`; kod flagi i pole `flaga części` w `## Wdrożenie` znikają | S-02 | US-03, FR-002 | ready |
+| S-03 | usun-flage-webhooka | `/webhook` działa pod adresem produkcji dla każdego, bez ciasteczka flagi i bez linku `/flaga-webhook-treningow`; kod flagi i pole `flaga części` w `## Wdrożenie` znikają | S-02 | US-03, FR-002 | done |
 
 ## Baseline
 
@@ -64,7 +64,7 @@ top_blocker: none
 - **Blockers:** —
 - **Unknowns:** —
 - **Risk:** mała zmiana: usuwa flagę części z kodu i pole `flaga części` z `## Wdrożenie` (poleceniem `--zdejmij-pole`); nie upublicznia aplikacji, bo ta jest już publiczna
-- **Status:** ready
+- **Status:** done
 - **Potrzebuje:** nic
 
 ## Done
