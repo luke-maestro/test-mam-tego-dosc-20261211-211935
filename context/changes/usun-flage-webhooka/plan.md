@@ -142,8 +142,8 @@ Sprawdzenie na żywo `webhook-opis` i `webhook-przyjecie` idą bez ciasteczka, t
 
 #### Automated
 
-- [ ] 1.1 Przypadki tej fazy przechodzą i wszystkie trzy się uruchomiły
-- [ ] 1.2 Plik flagi nie istnieje, a kod Workera nie ma jej śladu
+- [x] 1.1 Przypadki tej fazy przechodzą i wszystkie trzy się uruchomiły
+- [x] 1.2 Plik flagi nie istnieje, a kod Workera nie ma jej śladu
 
 ### Phase 2: Starter na żywo i opis w CLAUDE.md
 
