@@ -42,7 +42,7 @@ Wg `research.md`: router ma tylko `/zdrowie` i `/` (`src/index.js:16-24`), `fetc
 | Skąd polecenia `webhook-opis` i `webhook-przyjecie` biorą ciasteczko | Same wołają `GET /flaga-webhook-treningow` pod `NA_ZYWO_ADRES` i czytają `Set-Cookie`; nie używają `NA_ZYWO_CIASTECZKO` ani nagłówka obejścia | Sprawdzają też trasę linku (scenariusz kroku 2) i nie zależą od tego, co autopilot poda w zmiennych. |
 | Polecenie `webhook-bez-flagi` | Własny starter bez nagłówka obejścia i bez ciasteczka: `GET /webhook` i `POST /webhook` muszą dać 404, a `GET /` 200 | Stan końcowy scenariusza 1 to „/webhook 404, a / nadal 200”; wysłany `X-Obejscie` unieważniłby sprawdzenie. |
 | Kształt plików poleceń | Jeden plik `narzedzia/na_zywo_webhook.js` z argumentem trybu (`bez-flagi`, `opis`, `przyjecie`), ten sam wzór co `na_zywo.js` (PORT → `instancja` z losowym `OBEJSCIE` w środowisku, wynik do `NA_ZYWO_WYNIK`) | Jedna kopia wzoru zamiast trzech; linie w `CLAUDE.md` różnią się tylko argumentem. Przy `PORT` instancja ma losowy sekret, ale tryby go nie wysyłają. |
-| Porównanie sekretu `X-Obejscie` | Stałoczasowe (`timingSafeEqual` po równych długościach), tylko gdy `env.OBEJSCIE` jest niepustym stringiem | Pusty albo nieustawiony sekret nie wpuszcza nikogo (Ograniczenia w `change.md`); koszt to kilka linii. |
+| Porównanie sekretu `X-Obejscie` | Zwykłe `===` na stringach, tylko gdy `env.OBEJSCIE` jest niepustym stringiem | Pusty albo nieustawiony sekret nie wpuszcza nikogo (Ograniczenia w `change.md`). Porównanie stałoczasowe odpada: `node:crypto` nie działa w Workerze bez `nodejs_compat` (`wrangler.toml` go nie ma), a `crypto.subtle.timingSafeEqual` nie istnieje w Node 22 testów; model zagrożenia go nie wymaga (plan-review F1). |
 | Metody inne niż GET/POST na `/webhook` po fladze | 404 jak nieistniejący adres | `change.md` ich nie opisuje; najmniej do utrzymania, bez nowego kodu 405. |
 | Wspólne 404 | `nie_ma()` w `src/odpowiedz.js` zwraca `new Response("nie ma takiej strony", { status: 404 })`; używają jej router i `/webhook` bez flagi | C3 wymaga identycznego ciała; jedna funkcja gwarantuje to z konstrukcji. |
 | Test listy po POST (C6) | W `test/webhook.test.js` porównanie `TRENINGI.length` i `/zdrowie` przed i po `POST`, bez osobnego testu `/` | `change.md` (niezależny przegląd) usunął osobny test listy; to jest jeden test dla C6. |
@@ -79,7 +79,7 @@ Trasy `/webhook` i `/flaga-webhook-treningow` z flagą części oraz testy `test
 
 **Intent**: Jedno miejsce, które wie, czy zapytanie przeszło przez flagę: ciasteczko `flaga-webhook-treningow=wlaczona` albo nagłówek `X-Obejscie` równy niepustemu `env.OBEJSCIE`; plus odpowiedź linku ustawiającego ciasteczko. Usunięcie flagi ma polegać na skasowaniu tego pliku i jednego wywołania w routerze.
 
-**Contract**: eksporty `czyFlaga(request, env)` (boolean; ciasteczko parsowane z nagłówka `cookie` po nazwie, wartość porównywana dokładnie; obejście stałoczasowo, tylko dla niepustego sekretu) i `linkFlagi()` (Response 200 `text/plain` z `Set-Cookie`).
+**Contract**: eksporty `czyFlaga(request, env)` (boolean; ciasteczko parsowane z nagłówka `cookie` po nazwie, wartość porównywana dokładnie; obejście zwykłym `===`, tylko dla niepustego sekretu, bez `node:crypto`) i `linkFlagi()` (Response 200 `text/plain` z `Set-Cookie`).
 
 #### 2. Webhook
 
@@ -103,7 +103,7 @@ Trasy `/webhook` i `/flaga-webhook-treningow` z flagą części oraz testy `test
 
 **Intent**: Testy kryteriów C1–C6 przez `worker.fetch(new Request(...), env)`: opis po fladze (200, niepusty), POST po fladze (200, `{"ok":true}`), 404 bez flagi dla GET i POST z ciałem równym ciału nieistniejącego adresu, link ustawia `Set-Cookie` a to ciasteczko wpuszcza, a ciasteczko o innej wartości nie, nagłówek równy `env.OBEJSCIE` wpuszcza, a inny, pusty, brakujący albo brak `env.OBEJSCIE` nie, długość `TRENINGI` i `/zdrowie` po POST.
 
-**Contract**: nazwy testów zawierają prefiks `webhook:`, żeby filtr `--test-name-pattern='webhook:'` je wybierał.
+**Contract**: nazwy testów zawierają prefiks `webhook:`, żeby filtr `--test-name-pattern='webhook:'` je wybierał. Przypadki, które mają powstać i które muszą się pokazać w wyniku jako uruchomione (faza nie przechodzi, gdy któregoś brak): `webhook: opis po fladze` (C1), `webhook: POST po fladze` (C2), `webhook: bez flagi 404 jak nieistniejący adres` (C3), `webhook: link ustawia ciasteczko` i `webhook: obce ciasteczko nie wpuszcza` (C4), `webhook: nagłówek obejścia` i `webhook: brak OBEJSCIE nie wpuszcza` (C5), `webhook: lista po POST` (C6).
 
 ### Success Criteria:
 
@@ -131,7 +131,7 @@ Polecenia sprawdzeń na żywo dla trzech kroków scenariusza i linie w `CLAUDE.m
 
 **File**: `narzedzia/na_zywo_webhook.js`
 
-**Intent**: Starter wg wzoru `narzedzia/na_zywo.js`: z `PORT` uruchamia `instancja` z losowym `OBEJSCIE` w środowisku (bez wysyłania go), bez `PORT` sprawdza `NA_ZYWO_ADRES`; tryb z `process.argv[2]`: `bez-flagi` (GET i POST `/webhook` bez ciasteczka i bez nagłówków obejścia → 404, `GET /` → 200), `opis` (GET `/flaga-webhook-treningow`, odczyt `Set-Cookie`, GET `/webhook` z ciasteczkiem → 200 i niepusty tekst), `przyjecie` (to samo ciasteczko, POST `/webhook` z przykładowym treningiem → 200 `{"ok":true}`, `GET /` po nim zawiera te same wpisy co przed). Wynik do `NA_ZYWO_WYNIK` w formacie `na_zywo.js`.
+**Intent**: Starter wg wzoru `narzedzia/na_zywo.js`: z `PORT` uruchamia `instancja` z losowym `OBEJSCIE` w środowisku (bez wysyłania go), bez `PORT` sprawdza `NA_ZYWO_ADRES`; tryb z `process.argv[2]`: `bez-flagi` (GET i POST `/webhook` bez ciasteczka i bez nagłówków obejścia → 404, `GET /` → 200), `opis` (GET `/flaga-webhook-treningow`, odczyt `Set-Cookie`, GET `/webhook` z ciasteczkiem → 200 i niepusty tekst), `przyjecie` (to samo ciasteczko, POST `/webhook` z przykładowym treningiem → 200 `{"ok":true}`, `GET /` po nim zawiera te same wpisy co przed). We wszystkich trzech trybach, z `PORT` i bez, starter nie wysyła `X-Obejscie` ani `NA_ZYWO_OBEJSCIE_NAGLOWEK`/`NA_ZYWO_OBEJSCIE`, ani `NA_ZYWO_CIASTECZKO` (nie kopiuje linii 16-17 z `na_zywo.js`): sekret wersji to ten sam, który wysyła autopilot, więc nagłówek wpuściłby `bez-flagi`, a `opis` i `przyjecie` przeszłyby bez sprawdzenia trasy linku; jedyne ciasteczko pochodzi z odpowiedzi `/flaga-webhook-treningow` (do nagłówka `cookie` idzie samo `nazwa=wartość`, bez atrybutów). Wynik do `NA_ZYWO_WYNIK` w formacie `na_zywo.js`.
 
 **Contract**: wywołanie `node narzedzia/na_zywo_webhook.js <tryb>`; nieznany tryb kończy się wynikiem „nie przeszło”; plik wyniku ma pola jak w `na_zywo.js`.
 
